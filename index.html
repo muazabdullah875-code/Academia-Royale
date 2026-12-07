@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3157d5">
+  <title>Studyspace | Student Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><span>studyspace</span></div>
+    <p class="nav-label">MENU</p>
+    <nav id="navigation">
+      <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="courses"><span>▤</span> My Courses</button>
+      <button class="nav-item" data-view="tools"><span>✦</span> Study Tools</button>
+      <button class="nav-item" data-view="notes"><span>▧</span> My Notes</button>
+      <button class="nav-item" data-view="schedule"><span>◷</span> Schedule</button>
+      <button class="nav-item" data-view="exam"><span>✓</span> Exam Practice</button>
+      <button class="nav-item" data-view="graphs"><span>⌁</span> Graphs</button>
+      <button class="nav-item" data-view="diagrams"><span>◇</span> Diagrams</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="profile-avatar">S</div><div><b>Student</b><small>Personal workspace</small></div></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+      <div class="top-actions"><span class="date-label" id="today"></span><div class="profile-avatar small">S</div></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Good day, Student <span>✦</span></h1><p class="muted">Your learning space, all in one place.</p></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon blue">◷</span><p>Study time today</p><strong id="studyTimeStat">0 <small>min</small></strong><small class="muted">Tracked in this session</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>MCQs answered</p><strong id="mcqStat">0</strong><small class="muted">This visit</small></article>
+        <article class="stat-card"><span class="stat-icon orange">✦</span><p>Notes saved</p><strong id="notesStat">0</strong><small class="muted">On this browser</small></article>
+      </div>
+      <div class="section-heading"><div><h2>Quick tools</h2><p class="muted">Pick up where you left off.</p></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-open="calculator"><span class="quick-icon purple">＋</span><b>Calculator</b><small>Everyday calculations</small></button>
+        <button class="quick-card" data-view="notes"><span class="quick-icon blue">▧</span><b>Notes</b><small>Write and save ideas</small></button>
+        <button class="quick-card" data-view="exam"><span class="quick-icon green">✓</span><b>MCQ Practice</b><small>Test your knowledge</small></button>
+        <button class="quick-card" data-view="graphs"><span class="quick-icon orange">⌁</span><b>Graph Plotter</b><small>Explore equations</small></button>
+        <button class="quick-card" data-view="diagrams"><span class="quick-icon pink">◇</span><b>Diagrams</b><small>Explore science visuals</small></button>
+        <button class="quick-card" data-view="tools"><span class="quick-icon teal">◷</span><b>Focus Timer</b><small>Work in focused sessions</small></button>
+      </div>
+      <div class="notice"><b>Getting started</b><p>Choose a tool from the menu. Your notes and schedule are saved in this browser on this device.</p></div>
+    </section>
+
+    <section class="view" id="view-courses">
+      <div class="page-title"><p class="eyebrow">LEARNING</p><h1>My Courses</h1><p class="muted">Organize your subjects and jump into practice.</p></div>
+      <div class="course-grid">
+        <button class="course-card" data-subject="Science"><span>⚛</span><b>Science</b><small>Practice sample questions</small></button>
+        <button class="course-card" data-subject="Mathematics"><span>∑</span><b>Mathematics</b><small>Practice sample questions</small></button>
+        <button class="course-card" data-subject="English"><span>文</span><b>English</b><small>Practice sample questions</small></button>
+        <button class="course-card" data-subject="General Knowledge"><span>🌍</span><b>General Knowledge</b><small>Practice sample questions</small></button>
+      </div>
+      <p class="muted footnote">These are starter subjects. You can add your own syllabus-specific questions in the Exam Practice section.</p>
+    </section>
+
+    <section class="view" id="view-tools">
+      <div class="page-title"><p class="eyebrow">PRODUCTIVITY</p><h1>Study Tools</h1><p class="muted">Useful tools for everyday learning.</p></div>
+      <div class="tool-layout">
+        <article class="panel"><div class="panel-head"><div><h2>Pomodoro focus timer</h2><p class="muted">Focus for 25 minutes, then take a break.</p></div><span class="pill">FOCUS</span></div>
+          <div class="timer-display" id="timerDisplay">25:00</div><div class="timer-status" id="timerStatus">Ready to focus</div>
+          <div class="timer-controls"><button class="primary-btn" id="timerStart">Start</button><button class="secondary-btn" id="timerReset">Reset</button></div>
+          <div class="timer-modes"><button class="mode active" data-minutes="25" data-label="Focus">Focus · 25m</button><button class="mode" data-minutes="5" data-label="Short break">Short break · 5m</button><button class="mode" data-minutes="15" data-label="Long break">Long break · 15m</button></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h2>Flashcards</h2><p class="muted">Flip a card to reveal its answer.</p></div><span class="pill">REVIEW</span></div>
+          <div class="flashcard" id="flashcard" tabindex="0"><small id="flashCount">CARD 1 OF 5</small><strong id="flashQuestion">What is the chemical symbol for water?</strong><span>Click to reveal answer</span></div>
+          <div class="flash-controls"><button class="secondary-btn" id="flashPrev">← Previous</button><button class="primary-btn" id="flashFlip">Flip card</button><button class="secondary-btn" id="flashNext">Next →</button></div>
+          <div class="add-flash"><input id="flashQInput" placeholder="New question"><input id="flashAInput" placeholder="Answer"><button class="secondary-btn" id="addFlash">Add</button></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h2>Dictionary</h2><p class="muted">Look up an English word.</p></div><span class="pill">WORDS</span></div>
+          <form class="search-row" id="dictionaryForm"><input id="dictionaryInput" placeholder="Enter a word (e.g. curious)" required><button class="primary-btn">Search</button></form>
+          <div class="dictionary-result" id="dictionaryResult"><p class="muted">Word meanings are looked up online. Internet access is required.</p></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h2>Calculator</h2><p class="muted">A simple study calculator.</p></div></div>
+          <div class="calc"><input id="calcDisplay" aria-label="Calculator display" value="0" readonly><div class="calc-grid">
+            <button data-calc="clear" class="calc-clear">AC</button><button data-calc="(">(</button><button data-calc=")">)</button><button data-calc="/">÷</button>
+            <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*">×</button>
+            <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button>
+            <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button>
+            <button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="equals" class="calc-equals">=</button>
+          </div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-notes">
+      <div class="page-title"><p class="eyebrow">YOUR WORK</p><h1>My Notes</h1><p class="muted">Create notes and keep them in this browser.</p></div>
+      <div class="panel notes-panel"><label for="noteTitle">Note title</label><input id="noteTitle" placeholder="e.g. Biology chapter 2"><label for="noteBody">Your note</label><textarea id="noteBody" rows="8" placeholder="Write your study notes here..."></textarea><div class="row-end"><button class="primary-btn" id="saveNote">Save note</button></div><div id="notesList" class="notes-list"></div></div>
+    </section>
+
+    <section class="view" id="view-schedule">
+      <div class="page-title"><p class="eyebrow">PLAN AHEAD</p><h1>Study Schedule</h1><p class="muted">Add study tasks and mark them complete.</p></div>
+      <form class="panel schedule-form" id="scheduleForm"><input id="taskInput" placeholder="What do you need to study?" required><input id="taskDate" type="date" required><button class="primary-btn">Add task</button></form>
+      <div class="panel"><h2>Your tasks</h2><div id="taskList" class="task-list"></div></div>
+    </section>
+
+    <section class="view" id="view-exam">
+      <div class="page-title"><p class="eyebrow">EXAM PREPARATION</p><h1>MCQ Practice</h1><p class="muted">Try the starter questions, get instant feedback, and see your score.</p></div>
+      <div class="exam-toolbar panel"><label>Subject <select id="subjectSelect"><option>All subjects</option><option>Science</option><option>Mathematics</option><option>English</option><option>General Knowledge</option></select></label><button class="secondary-btn" id="restartQuiz">Restart quiz</button></div>
+      <div class="panel quiz-panel"><div class="quiz-meta"><span id="questionNumber">Question 1</span><span id="quizScore">Score: 0</span></div><div class="progress-track"><div id="quizProgress"></div></div><h2 id="questionText">Loading question…</h2><div id="answerOptions" class="answer-options"></div><div id="answerFeedback" class="feedback" aria-live="polite"></div><div class="quiz-bottom"><button class="primary-btn" id="nextQuestion" disabled>Next question →</button></div></div>
+      <div class="panel add-question"><h2>Add your own MCQ</h2><p class="muted">Add questions from your own textbook or syllabus. They stay saved in this browser.</p><div class="add-question-grid"><input id="newSubject" placeholder="Subject"><input id="newQuestion" placeholder="Question"><input id="optionA" placeholder="Option A"><input id="optionB" placeholder="Option B"><input id="optionC" placeholder="Option C"><input id="optionD" placeholder="Option D"><select id="correctOption"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select><button class="primary-btn" id="addQuestion">Add question</button></div><p id="addQuestionMessage" class="muted"></p></div>
+    </section>
+
+    <section class="view" id="view-graphs">
+      <div class="page-title"><p class="eyebrow">MATHEMATICS</p><h1>Interactive Graph Plotter</h1><p class="muted">Plot a simple function of x. Examples: x, x^2, 2*x+1, sin(x).</p></div>
+      <div class="panel graph-panel"><form id="graphForm" class="search-row"><label for="graphExpression">y = </label><input id="graphExpression" value="x^2" placeholder="e.g. 2*x + 1"><button class="primary-btn">Plot graph</button></form><div class="graph-wrap"><canvas id="graphCanvas" width="900" height="480"></canvas></div><div class="graph-help">Supported: x, numbers, + − * /, powers (^), parentheses, sin(x), cos(x), tan(x), sqrt(x), abs(x). Trigonometry uses radians.</div></div>
+    </section>
+
+    <section class="view" id="view-diagrams">
+      <div class="page-title"><p class="eyebrow">VISUAL LEARNING</p><h1>Educational Diagrams</h1><p class="muted">Explore simple labelled learning diagrams.</p></div>
+      <div class="panel diagram-panel"><div class="diagram-toolbar"><label for="diagramSelect">Choose a diagram</label><select id="diagramSelect"><option value="cell">Plant cell</option><option value="water">Water cycle</option><option value="heart">Heart and circulation</option></select></div><div id="diagramDisplay" class="diagram-display"></div><p class="muted diagram-caption" id="diagramCaption">A simplified plant cell showing major structures.</p></div>
+    </section>
+
+    <footer>Studyspace · A student learning workspace</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
